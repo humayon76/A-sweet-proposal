@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Cinematic Love Story</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --primary-color: #ff4d6d;
+  --premium-glass: rgba(255, 255, 255, 0.15);
+  --button-gradient: linear-gradient(45deg, #ff4d6d, #ff8fa3);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Hind Siliguri', sans-serif;
+}
+
+body{
+  height:100vh;
+  background: radial-gradient(circle at center, #2c0211 0%, #000000 100%);
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* Cinematic Background Particles */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  color:rgba(255, 77, 109, 0.3);
+  font-size:20px;
+  pointer-events: none;
+  animation: float 10s linear infinite;
+  filter: blur(1px);
+}
+
+@keyframes float{
+  0%{transform:translateY(0) rotate(0deg) scale(0.5); opacity:0;}
+  20%{opacity:0.6;}
+  100%{transform:translateY(-110vh) rotate(360deg) scale(1.5); opacity:0;}
+}
+
+/* Premium Glass Card */
+.card{
+  width:90%;
+  max-width:450px;
+  background: var(--premium-glass);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border-radius:30px;
+  padding:50px 35px;
+  text-align:center;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.5), inset 0 0 20px rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  animation: cardEntrance 1.5s cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+  z-index: 5;
+}
+
+@keyframes cardEntrance {
+  from { opacity: 0; transform: translateY(50px) scale(0.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.text-container {
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.text{
+  font-size:22px;
+  line-height:1.8;
+  color:#ffffff;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  transition: all 0.6s ease;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+}
+
+/* Premium Buttons */
+.buttons{
+  margin-top:40px;
+  display:flex;
+  justify-content:center;
+  gap:20px;
+}
+
+button {
+  outline: none;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  z-index: 0;
+  border-radius: 50px;
+  transition: 0.4s;
+}
+
+.premium-btn {
+  padding: 14px 35px;
+  font-size: 17px;
+  font-weight: 600;
+  color: white;
+  background: var(--button-gradient);
+  box-shadow: 0 10px 20px rgba(255, 77, 109, 0.3);
+}
+
+.premium-btn:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 15px 30px rgba(255, 77, 109, 0.5);
+}
+
+.no-btn {
+  background: rgba(255,255,255,0.1);
+  color: #ccc;
+  padding: 14px 30px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Input Section */
+.reply-section {
+  margin-top: 25px;
+  display: none;
+  animation: fadeIn 1s ease;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 15px;
+  background: rgba(0,0,0,0.3);
+  border: 1px solid rgba(255,77,109,0.3);
+  border-radius: 15px;
+  color: white;
+  font-size: 16px;
+  margin-bottom: 20px;
+  transition: 0.3s;
+}
+
+input[type="text"]:focus {
+  border-color: var(--primary-color);
+  background: rgba(0,0,0,0.5);
+}
+
+.whatsapp-btn {
+  background: #25d366;
+  color: white;
+  padding: 15px 30px;
+  border-radius: 50px;
+  font-weight: 700;
+  box-shadow: 0 10px 20px rgba(37, 211, 102, 0.2);
+}
+
+/* Cinematic Photo Slider */
+.slider-container {
+    width: 100%;
+    height: 220px;
+    margin-top: 25px;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    display: none;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+}
+
+.slider-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    opacity: 0;
+    transform: scale(1.1);
+    transition: all 1.5s ease-in-out;
+}
+
+.slider-image.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Confetti Styles */
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  animation: confetti-fall 4s linear forwards;
+}
+
+@keyframes confetti-fall {
+  0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="text-container">
+    <div id="text" class="text"></div>
+  </div>
+  
+  <div class="slider-container" id="imageSlider"></div>
+
+  <div id="replySection" class="reply-section">
+    <input type="text" id="userReply" placeholder="তোমার হৃদয়ের কথাটি বলো...">
+    <button class="whatsapp-btn" onclick="sendReply()">
+      <i class="fab fa-whatsapp"></i> উত্তর পাঠিয়ে দাও
+    </button>
+  </div>
+
+  <div class="buttons" id="buttons"></div>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="romantic_track.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const steps = [
+  "জানো, এই বিশাল মহাবিশ্বে কিছু মানুষ থাকে যারা শুধু আত্মার টানে একে অপরের হয়... ✨",
+  "আমার পৃথিবীটা ঠিক তেমনই অগোছালো ছিল, যতক্ষণ না তুমি সেখানে পা রেখেছিলে।",
+  "মির্জা গালিব হয়তো আমাদের কথা ভেবেই লিখেছিলেন— ভালোবাসা তো এক ঐশ্বরিক টান। 🔥",
+  "তোমার হাসিতে যে প্রশান্তি পাই, তা পৃথিবীর কোনো দামি হীরের বিনিময়েও পাওয়া অসম্ভব।",
+  "আমি চাই আমাদের গল্পটা এমন হোক, যা কাল থেকে কালান্তরে থেকে যাবে রূপকথা হয়ে। ❤️",
+  "হয়তো আমি নিখুঁত নই, কিন্তু তোমাকে ভালোবাসার ক্ষেত্রে আমার কোনো কমতি থাকবে না।",
+  "আজ সবটুকু মৌনতা ভেঙে আকাশকে সাক্ষী রেখে তোমাকে কিছু বলতে চাই... 🌙",
+  "তুমি কি আমার এই অগোছালো জীবনের শেষ আশ্রয় হবে?"
+];
+
+let index = 0;
+const textDiv = document.getElementById("text");
+const buttonsDiv = document.getElementById("buttons");
+const bgMusic = document.getElementById("bgMusic");
+const slider = document.getElementById("imageSlider");
+const replySection = document.getElementById("replySection");
+
+// --- আপনার ছবির লিস্ট ---
+const myImages = ['image1.jpg', 'image2.jpg', 'image3.jpg', 'image4.jpg'];
+
+function showStep() {
+  textDiv.style.opacity = 0;
+  textDiv.style.transform = "translateY(10px)";
+  
+  setTimeout(() => {
+    textDiv.innerText = steps[index];
+    textDiv.style.opacity = 1;
+    textDiv.style.transform = "translateY(0)";
+    buttonsDiv.innerHTML = "";
+    
+    let btn = document.createElement("button");
+    btn.className = "premium-btn";
+    btn.innerText = index === steps.length - 1 ? "আমি শুনছি..." : "তারপর...";
+    btn.onclick = index === steps.length - 1 ? finalQuestion : () => { index++; showStep(); };
+    buttonsDiv.appendChild(btn);
+  }, 500);
+}
+
+function finalQuestion() {
+  textDiv.style.opacity = 0;
+  setTimeout(() => {
+    textDiv.innerHTML = "<span style='font-weight:700; color:#ff8fa3'>তুমি কি সারাজীবনের জন্য আমার পাশে থাকবে? 🌹</span>";
+    textDiv.style.opacity = 1;
+    buttonsDiv.innerHTML = `
+      <button class="premium-btn" onclick="propose()">হ্যাঁ, থাকবো!</button>
+      <button class="no-btn" onclick="noClick()">না</button>
+    `;
+  }, 500);
+}
+
+function propose() {
+  bgMusic.play().catch(() => {});
+  startConfetti();
+  
+  textDiv.innerHTML = `
+    <h1 style="color: #ff4d6d; font-size: 38px; margin-bottom: 15px; letter-spacing: 2px;">I Love You! ❤️</h1>
+    <p style="font-size: 19px; color: #eee;">আমি তোমাকে নিজের প্রাণের চেয়েও বেশি ভালোবাসি। <br> আমাদের এই গল্পটা কখনোই শেষ হতে দিও না। ✨</p>
+  `;
+  buttonsDiv.innerHTML = "";
+
+  setTimeout(() => {
+    slider.style.display = "block";
+    replySection.style.display = "block";
+    loadSlider();
+  }, 2500);
+}
+
+function sendReply() {
+  const userText = document.getElementById("userReply").value;
+  if (userText.trim() === "") {
+    alert("প্লিজ, কিছু একটা লিখে পাঠাও! 😊");
+    return;
+  }
+
+  const myNumber = "8801XXXXXXXXX"; // এখানে আপনার হোয়াটসঅ্যাপ নাম্বার দিন
+  const finalMsg = encodeURIComponent("Cinematic Answer: " + userText + " ❤️✨");
+  window.open(`https://wa.me/${myNumber}?text=${finalMsg}`, '_blank');
+}
+
+function loadSlider() {
+  if(slider.children.length > 0) return;
+  myImages.forEach((imgSrc, i) => {
+    let img = document.createElement("img");
+    img.src = imgSrc;
+    img.className = i === 0 ? "slider-image active" : "slider-image";
+    slider.appendChild(img);
+  });
+  
+  let current = 0;
+  setInterval(() => {
+    const imgs = document.querySelectorAll(".slider-image");
+    imgs[current].classList.remove("active");
+    current = (current + 1) % imgs.length;
+    imgs[current].classList.add("active");
+  }, 4000);
+}
+
+function noClick() {
+  textDiv.innerHTML = "হয়তো দূরত্বই নিয়তি, তবু তোমার সুখই আমার একমাত্র প্রার্থনা। 🌸";
+  buttonsDiv.innerHTML = "";
+}
+
+function startConfetti() {
+  for(let i=0; i<120; i++) {
+    let c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.background = ["#ff4d6d","#ffffff","#ff8fa3","#ffd700"][Math.floor(Math.random()*4)];
+    c.style.animationDelay = Math.random() * 3 + "s";
+    c.style.width = Math.random() * 8 + 4 + "px";
+    c.style.height = c.style.width;
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 6000);
+  }
+}
+
+function createHeart(){
+  const h = document.createElement("div");
+  h.className="heart"; h.innerHTML="❤";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(Math.random()*5+7)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),10000);
+}
+setInterval(createHeart,500);
+
+showStep();
+</script>
+</body>
+  </html>
